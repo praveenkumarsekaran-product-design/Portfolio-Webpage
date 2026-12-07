@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Praveen Kumar Sekaran — Product Designer</title>
+<meta name="description" content="Portfolio of product designer Praveen Kumar Sekaran: enterprise UX, ERP workflows, digital products and responsive websites.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--bg:#f7f7f2;--alt:#ecece6;--ink:#151512;--mute:#55554f;--line:#d6d6cd;--accent:#2c4bff;--tint:#dfe3ff;--dark:#151512;--dark-ink:#f4f4ee;--dark-mute:#b9b9ae;--btn-ink:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121210;--alt:#1a1a17;--ink:#f2f2ec;--mute:#b4b4aa;--line:#33332f;--accent:#9aa9ff;--tint:#2a2f55;--dark:#0a0a09;--btn-ink:#10122b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121210;--alt:#1a1a17;--ink:#f2f2ec;--mute:#b4b4aa;--line:#33332f;--accent:#9aa9ff;--tint:#2a2f55;--dark:#0a0a09;--btn-ink:#10122b;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,28px)}
+.sec{padding-block:clamp(64px,9vw,128px)}
+h1,h2,h3,h4,p{margin:0}
+h2{font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.025em;max-width:16ch}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:9}
+header .wrap{display:flex;align-items:center;gap:20px 32px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.mark{text-decoration:none;font-weight:500;font-size:20px;letter-spacing:-.01em}
+.mark small{font-weight:400;font-size:14px;color:var(--mute);margin-left:10px}
+nav{display:flex;gap:6px;margin-inline:auto}
+nav a{text-decoration:none;font-size:15px;padding:7px 14px;border-radius:99px}
+nav a:hover{background:var(--alt)}
+nav a[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.resume{font-size:15px;text-underline-offset:4px}
+.theme{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding-block:clamp(48px,8vw,112px) clamp(56px,8vw,112px)}
+h1{font-weight:400;font-size:clamp(44px,9.4vw,136px);line-height:.98;letter-spacing:-.04em}
+h1 .serif{letter-spacing:-.03em}
+.hero-bottom{margin-top:clamp(32px,5vw,64px);align-items:end;row-gap:28px}
+.hero-bottom p{grid-column:1/7;font-size:clamp(18px,1.6vw,22px);max-width:36ch}
+.ctas{grid-column:7/13;display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.intro{margin-top:24px;max-width:58ch;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,64px)}
+.card{position:relative;display:flex;flex-direction:column;gap:20px}
+.card.big{grid-column:1/-1}
+.media{aspect-ratio:2/1;background:var(--alt);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.digi{height:100%;background:#2b2bd6;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8%;gap:16px}
+.digi b{font-weight:500;font-size:clamp(26px,4.6vw,64px);line-height:1;letter-spacing:-.03em}
+.digi small{display:block;margin-top:12px;font-size:clamp(11px,1.2vw,15px);opacity:.8}
+.phone{width:min(26%,170px);aspect-ratio:9/17;background:#f6f3ec;color:#111;border:5px solid #111;border-radius:22px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(8px,1.1vw,13px);line-height:1.1}
+.phone i{display:block;height:34%;background:#a9b0ff;border-radius:6px}
+.phone u{display:block;background:#111;color:#fff;text-decoration:none;text-align:center;border-radius:99px;padding:5px 0;font-size:.8em}
+.info{display:grid;gap:8px;max-width:64ch}
+.kind{font-size:15px;color:var(--mute)}
+h3{font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em}
+.sum{color:var(--mute)}
+.role{font-size:15px;color:var(--mute)}.role b{font-weight:500;color:var(--ink)}
+.act{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;font-weight:500;justify-self:start;text-decoration:none}
+.act::after{content:"";position:absolute;inset:0}
+.act svg{width:16px;height:16px;flex:none}
+.act.req{padding:9px 16px;border:1px solid var(--line);border-radius:99px;position:static}
+.act.req::after{position:absolute}
+.act.ext{text-decoration:underline;text-underline-offset:4px}
+.card:hover .act{color:var(--accent)}
+.card:hover .act.req{border-color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.more{margin-top:clamp(56px,7vw,96px)}
+.more h3{font-size:24px}.more>p{color:var(--mute);margin-top:6px}
+.list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list li:hover{background:var(--alt)}
+.list strong{font-weight:400;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.015em}
+.list .act{margin:0}
+.about{background:var(--bg)}
+.about .row{margin-top:clamp(36px,5vw,64px);align-items:center;row-gap:32px}
+.tile{grid-column:1/5;aspect-ratio:4/5;max-height:420px;background:var(--tint);display:grid;place-items:center;font-size:clamp(64px,8vw,112px)}
+.copy{grid-column:6/13;display:grid;gap:20px}
+.lead{font-size:clamp(24px,2.8vw,36px);line-height:1.25;letter-spacing:-.02em}
+.copy p:not(.lead){color:var(--mute);max-width:58ch}
+.proc{margin-top:clamp(64px,8vw,112px)}
+.proc h3{font-size:24px}.proc>p{color:var(--mute);margin-top:6px;max-width:58ch}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(16px,2vw,28px);border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-rows:subgrid;grid-row:span 3;padding-top:20px;gap:8px}
+.steps span{font-size:15px;color:var(--accent);font-weight:500}
+.steps h4{font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.steps p{color:var(--mute);font-size:16px}
+.exp{background:var(--alt)}
+.jobs{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.job{padding:26px 0;border-bottom:1px solid var(--line);row-gap:6px}
+.when{grid-column:1/4;font-size:15px;color:var(--mute)}
+.who{grid-column:4/8}.who h3{font-size:24px}.who p{font-size:15px;color:var(--mute)}
+.what{grid-column:8/13;color:var(--mute)}
+.todo{color:var(--accent);font-weight:500}
+.contact{background:var(--dark);color:var(--dark-ink)}
+.contact h2{font-size:clamp(44px,9vw,128px);line-height:.98;max-width:none;letter-spacing:-.04em}
+.contact .ask{color:var(--dark-mute);margin-bottom:20px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(28px,4vw,48px)}
+.mail .btn{border-color:var(--accent);background:var(--accent);color:var(--btn-ink)}
+.mail a.addr{font-size:clamp(20px,2.4vw,30px);text-underline-offset:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:17px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(48px,7vw,96px);padding-top:20px;border-top:1px solid #3a3a35;color:var(--dark-mute);font-size:15px}
+.contact :focus-visible{outline-color:#9aa9ff}
+@media (max-width:860px){
+.hero-bottom p,.ctas{grid-column:1/-1}.ctas{justify-content:flex-start}
+nav{order:3;width:100%;margin:0;overflow-x:auto}
+.resume{margin-left:auto}
+.grid{grid-template-columns:1fr}
+.tile,.copy{grid-column:1/-1}.tile{max-height:280px;aspect-ratio:16/9}
+.steps{grid-template-columns:1fr;grid-template-rows:none}
+.steps li{display:grid;grid-template-rows:none;grid-row:auto;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.when,.who,.what{grid-column:1/-1}
+.list li{flex-wrap:wrap}
+}
+</style>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+<header><div class="wrap">
+<a class="mark" href="#top">PKS<small>Product designer, Chennai</small></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<a class="resume" href="Praveen_Kumar_Sekaran_Resume.pdf" download>Download résumé</a>
+<button class="theme" id="theme" type="button">Switch to dark</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Designing clarity<br>into <span class="serif">complex products.</span></h1>
+<div class="row hero-bottom">
+<p>Product designer with enterprise UX experience, turning complex workflows and business logic into clear digital products.</p>
+<div class="ctas"><a class="btn fill" href="#work">See selected work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+<h2>Product decisions, made visible.</h2>
+<p class="intro">ERP workflows, product concepts and responsive websites. Where a project is under NDA, you can request a private walkthrough and I’ll reply by email.</p>
+
+<div class="grid">
+<article class="card big">
+<div class="media"><img src="images/erp.jpg" alt="Masters screen of the Siddharth Agencies ERP, with cards for employee, entity, shed, breed, feed and product master data" loading="lazy"></div>
+<div class="info"><p class="kind">Enterprise UX, ERP</p><h3>Siddharth Agencies ERP</h3>
+<p class="sum">Poultry operations ERP covering master data, entity and employee management, inventory, breed, product and vaccination workflows.</p>
+<p class="role"><b>My contribution:</b> ERP UX, workflow design, information architecture</p>
+<a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20Siddharth%20Agencies%20ERP"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 6 7 5 7-5"/></svg>Request private walkthrough</a></div>
+</article>
+
+<article class="card">
+<div class="media"><img src="images/smart-plate.jpg" alt="Smart Plate app concept: meal planner and budget tracker screens on two phones" loading="lazy"></div>
+<div class="info"><p class="kind">Food-management concept</p><h3>Smart Plate App</h3>
+<p class="sum">A food-management app concept focused on reducing waste through user research, wireframes and interactive prototypes.</p>
+<p class="role"><b>My contribution:</b> user research, wireframing, prototyping</p>
+<a class="act ext" href="https://www.behance.net/gallery/215141623/Smart-Plate" target="_blank" rel="noreferrer">View case study on Behance<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh">(opens in a new tab)</span></a></div>
+</article>
+
+<article class="card">
+<div class="media"><div class="digi"><div><b>DigiCI.one</b><small>Arrive. Scan. Relax. One QR code for a seamless hotel arrival.</small></div><div class="phone" aria-hidden="true"><span>Welcome to<br><b>Grand Marina</b></span><i></i><u>Begin check-in</u></div></div></div>
+<div class="info"><p class="kind">Product, web</p><h3>DigiCI.one</h3>
+<p class="sum">Website and presentation design for a QR-based hotel check-in product, completed during a UI/UX internship at Highway Delite.</p>
+<p class="role"><b>My contribution:</b> website design, presentation, prototyping</p>
+<a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20DigiCI.one"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 6 7 5 7-5"/></svg>Request private walkthrough</a></div>
+</article>
+
+<article class="card big">
+<div class="media"><img src="images/icsa-portal.jpg" alt="ICSA OneFlow employee portal with today’s activity cards, quick access shortcuts and a navigation sidebar" loading="lazy"></div>
+<div class="info"><p class="kind">Enterprise workspace</p><h3>ICSA Employee Portal / OneFlow</h3>
+<p class="sum">Employee portal and enterprise workspace interface design.</p>
+<p class="role"><b>My contribution:</b> enterprise UX, interface design, prototyping</p>
+<a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20ICSA%20Employee%20Portal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 6 7 5 7-5"/></svg>Request private walkthrough</a></div>
+</article>
+
+<article class="card">
+<div class="media"><img src="images/aniruth-readymx.jpg" alt="Aniruth ReadyMx homepage with navigation bar over a photo of concrete being levelled" loading="lazy"></div>
+<div class="info"><p class="kind">Responsive company website</p><h3>Aniruth ReadyMx</h3>
+<p class="sum">A responsive company website designed to improve service navigation and the overall user experience.</p>
+<p class="role"><b>My contribution:</b> responsive design, navigation, website design</p>
+<a class="act ext" href="https://www.behance.net/gallery/219120739/Aniruth-Readymx-Website-Design" target="_blank" rel="noreferrer">View case study on Behance<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh">(opens in a new tab)</span></a></div>
+</article>
+
+<article class="card">
+<div class="media"><img src="images/aniruth-in.jpg" alt="Aniruth K Enterprises homepage showing tower cranes at night under the headline Engineering Excellence Defined" loading="lazy"></div>
+<div class="info"><p class="kind">Website design</p><h3>Aniruth.in</h3>
+<p class="sum">Website design supported by SEO and digital communication.</p>
+<p class="role"><b>My contribution:</b> web design, SEO, digital marketing</p>
+<a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20Aniruth.in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 6 7 5 7-5"/></svg>Request private walkthrough</a></div>
+</article>
+</div>
+
+<div class="more">
+<h3>More explorations</h3>
+<p>Smaller engagements, concepts and digital builds.</p>
+<ul class="list">
+<li><strong>AIAJ</strong><a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20AIAJ">Request private walkthrough</a></li>
+<li><strong>Optic Gallery</strong><a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20Optic%20Gallery">Request private walkthrough</a></li>
+<li><strong>ICSA Logistics</strong><a class="act ext" href="https://fifty-manor-78270119.figma.site/" target="_blank" rel="noreferrer">View Figma prototype<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh">(opens in a new tab)</span></a></li>
+<li><strong>Essensuals Thiruvottiyur</strong><a class="act ext" href="https://www.instagram.com/essensualsthiruvottiyur/" target="_blank" rel="noreferrer">View on Instagram<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh">(opens in a new tab)</span></a></li>
+<li><strong>Apostolic Zion Church</strong><a class="act req" href="mailto:praveenvishwa9840@gmail.com?subject=Walkthrough%20request%3A%20Apostolic%20Zion%20Church">Request private walkthrough</a></li>
+<li><strong>Referral Hub</strong><a class="act ext" href="https://www.behance.net/gallery/222827657/Referral-Hub" target="_blank" rel="noreferrer">View case study on Behance<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh">(opens in a new tab)</span></a></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec about" id="about"><div class="wrap">
+<h2>Structured thinking, considered craft.</h2>
+<div class="row">
+<!-- Swap this tile for a portrait photo when you have one -->
+<div class="tile serif" aria-hidden="true">PKS</div>
+<div class="copy">
+<p class="lead">I’m Praveen, a product designer with enterprise UX experience, focused on making complex work easier to understand and use.</p>
+<p>I work across ERP workflows, business logic, digital products and responsive websites. My practice combines research, structured problem-solving, information architecture, prototyping and considered interface craft.</p>
+</div>
+</div>
+<div class="proc">
+<h3>How I work</h3>
+<p>A practical process for understanding real workflows and carrying decisions through to a clear interface.</p>
+<ol class="steps">
+<li><span>1. Understand</span><h4>Find the real workflow.</h4><p>Clarify the user, operational context, requirements and business rules before shaping screens.</p></li>
+<li><span>2. Structure</span><h4>Make the logic visible.</h4><p>Map user flows, information architecture, states and dependencies across the experience.</p></li>
+<li><span>3. Explore</span><h4>Test the experience early.</h4><p>Use wireframes and interactive prototypes to evaluate hierarchy, navigation and key interactions.</p></li>
+<li><span>4. Refine</span><h4>Build clarity into the UI.</h4><p>Resolve responsive behavior, visual hierarchy and interaction details into a consistent interface.</p></li>
+</ol>
+</div>
+</div></section>
+
+<section class="sec exp" id="experience"><div class="wrap">
+<h2>Enterprise thinking, product craft.</h2>
+<div class="jobs">
+<article class="job row"><p class="when"><span class="todo">Add dates</span></p><div class="who"><h3>ICSA Groups</h3><p>UI/UX and ERP designer</p></div><p class="what">Designed enterprise workflows and interfaces; completed Entity Master and Employee Sub Master, and refined breed, product and vaccination workflows.</p></article>
+<article class="job row"><p class="when">Nov 2023 – Jan 2025</p><div class="who"><h3>Aniruth K Infrastructure</h3><p>Website designer and SME</p></div><p class="what">Designed and maintained responsive Wix websites; supported social campaigns, SEO and A/B testing.</p></article>
+<article class="job row"><p class="when"><span class="todo">Add dates</span></p><div class="who"><h3>Highway Delite</h3><p>UI/UX intern</p></div><p class="what">Designed the DigiCI.one website for a QR-based hotel check-in product.</p></article>
+<article class="job row"><p class="when">Aug 2018 – Jan 2020</p><div class="who"><h3>AIAJ</h3><p>Website designer</p></div><p class="what">Maintained the website, improved navigation and responsive layouts, and updated legal articles and event content.</p></article>
+<article class="job row"><p class="when">Education and certification</p><div class="who"><h3>B.Sc. Game Development</h3><p>ICAT Design and Media College, June 2019</p></div><div class="what"><h3 style="font-size:24px;color:var(--ink)">UX/UI Design from Scratch</h3><p style="font-size:15px">Designerrs Academy, December 2024</p></div></article>
+</div>
+</div></section>
+
+<section class="sec contact" id="contact"><div class="wrap">
+<p class="ask">Have a thoughtful project in mind?</p>
+<h2>Let’s make <span class="serif">it happen.</span></h2>
+<div class="mail"><a class="btn" href="mailto:praveenvishwa9840@gmail.com">Email me</a><a class="addr" href="mailto:praveenvishwa9840@gmail.com">praveenvishwa9840@gmail.com</a></div>
+<div class="links"><a href="tel:+918668150014">+91 86681 50014</a><a href="https://linkedin.com/in/praveenvishwa/" target="_blank" rel="noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://behance.net/Praveen_Sekaran" target="_blank" rel="noreferrer">Behance<span class="vh"> (opens in a new tab)</span></a></div>
+<div class="foot"><span>© 2026 Praveen Kumar Sekaran · Chennai, India (GMT+5:30)</span><a href="#top">Back to top</a></div>
+</div></section>
+</main>
+<script>
+(function(){var b=document.getElementById('theme'),r=document.documentElement;function cur(){var t=r.getAttribute('data-theme');return t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}function show(){b.textContent=cur()==='dark'?'Switch to light':'Switch to dark'}show();b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}show()})})();
+(function(){var l=document.querySelectorAll('nav a'),m={};
+l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
+if(!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});var a=m[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(m).forEach(function(k){var s=document.getElementById(k);if(s)o.observe(s)});
+var h=document.getElementById('top');
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)l.forEach(function(a){a.removeAttribute('aria-current')})})},{rootMargin:'0px 0px -60% 0px'}).observe(document.querySelector('.hero'));
+})();
+</script>
+</body>
+</html>
