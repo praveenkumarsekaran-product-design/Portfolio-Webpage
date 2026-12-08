@@ -437,5 +437,15 @@ dialog.addEventListener('close',function(){previewScreens.replaceChildren();prev
 .g .c[data-c="product"]:nth-child(2) .me img{object-fit:cover!important;object-position:center!important}
 }
 </style>
+
+<style>
+/* Enlarge every desktop project card so its image reads comfortably. */
+@media(min-width:861px){
+.g{grid-template-columns:minmax(0,1fr);gap:56px}
+.c,.c.big{grid-column:1/-1}
+.me,.big .me{aspect-ratio:16/9}
+.me img,.big .me img{object-fit:contain!important;object-position:center!important}
+}
+</style>
 </body>
 </html>
