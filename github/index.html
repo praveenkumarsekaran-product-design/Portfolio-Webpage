@@ -405,5 +405,11 @@ dialog.addEventListener('close',function(){previewScreens.replaceChildren();prev
 }
 @media(max-width:620px){.project-preview{width:calc(100vw - 20px)}}
 </style>
+
+<style>
+/* Keep the hover fill on the round arrow, not the whole CTA link. */
+.in .go,.in .go:hover,.c:hover .go{background:transparent!important;color:var(--ink)!important;border:0;border-radius:0;box-shadow:none}
+.c:hover .go-arrow,.in .go:hover .go-arrow{background:var(--ink);color:var(--bg)}
+</style>
 </body>
 </html>
