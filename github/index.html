@@ -296,9 +296,9 @@ var dialog=document.createElement('dialog');
 dialog.className='project-preview';
 dialog.id='project-preview';
 dialog.setAttribute('aria-label','Project details');
-dialog.innerHTML='<div class="project-preview-media"><img alt=""></div><section class="project-preview-info"><button class="project-preview-close" type="button"><span>×</span> Close</button><p class="project-preview-meta m"></p><h2 class="project-preview-title"></h2><p class="project-preview-description"></p><p class="project-preview-contribution m"></p><div class="project-preview-tags"></div><hr class="project-preview-divider"><p class="project-preview-scope-label m">Project overview</p><p class="project-preview-scope"></p><div class="project-preview-cta"><a><span class="project-preview-cta-label"></span><span aria-hidden="true">→</span></a></div></section>';
+dialog.innerHTML='<div class="project-preview-media"><div class="project-preview-screens"></div></div><section class="project-preview-info"><button class="project-preview-close" type="button"><span>×</span> Close</button><p class="project-preview-meta m"></p><h2 class="project-preview-title"></h2><p class="project-preview-description"></p><p class="project-preview-contribution m"></p><div class="project-preview-tags"></div><hr class="project-preview-divider"><p class="project-preview-scope-label m">Project overview</p><p class="project-preview-scope"></p><div class="project-preview-cta"><a><span class="project-preview-cta-label"></span><span aria-hidden="true">→</span></a></div></section>';
 document.body.appendChild(dialog);
-var previewImage=dialog.querySelector('.project-preview-media img');
+var previewScreens=dialog.querySelector('.project-preview-screens');
 var closeButton=dialog.querySelector('.project-preview-close');
 var opener=null;
 function openProject(card,frame){
@@ -311,8 +311,21 @@ var category=card.querySelector('.in .mu');
 var link=card.querySelector('.go');
 if(!image||!title)return;
 opener=frame;
-previewImage.src=image.currentSrc||image.src;
-previewImage.alt=image.alt||title.textContent.trim();
+var projectTitle=title.textContent.trim();
+var galleryRoot='https://taffy-july-71589609.figma.site/projects/';
+var projectGalleries={
+'Siddharth Agencies ERP':['siddharth-agencies/masters-overview.png','siddharth-agencies/masters-overview-alt.png'],
+'Smart Plate App':['smart-plate/overview.png','smart-plate/onboarding.png','smart-plate/core-flows.png','smart-plate/inventory-budget.png'],
+'Aniruth ReadyMx':['aniruth-readymx/homepage.png'],
+'Aniruth.in':['aniruth-in/homepage.png'],
+'ICSA Employee Portal / OneFlow':['icsa-oneflow/employee-portal.png']
+};
+var gallery=projectGalleries[projectTitle];
+var screenSources=gallery?gallery.map(function(path){return galleryRoot+path}):[image.currentSrc||image.src];
+previewScreens.replaceChildren();
+previewScreens.dataset.count=String(screenSources.length);
+previewScreens.style.setProperty('--screen-count',String(screenSources.length));
+screenSources.forEach(function(src,index){var screen=document.createElement('img');screen.src=src;screen.alt=projectTitle+' interface screen '+(index+1);screen.loading=index>1?'lazy':'eager';previewScreens.appendChild(screen)});
 dialog.querySelector('.project-preview-meta').textContent=(number?number.textContent.trim()+' · ':'')+(category?category.textContent.trim():'Selected work');
 dialog.querySelector('.project-preview-title').textContent=title.textContent.trim();
 dialog.querySelector('.project-preview-description').textContent=description?description.textContent.trim():'';
@@ -340,19 +353,20 @@ frame.addEventListener('keydown',function(event){if(event.key==='Enter'||event.k
 });
 closeButton.addEventListener('click',function(){dialog.close()});
 dialog.addEventListener('click',function(event){if(event.target===dialog)dialog.close()});
-dialog.addEventListener('close',function(){previewImage.removeAttribute('src');if(opener)opener.focus()});
+dialog.addEventListener('close',function(){previewScreens.replaceChildren();previewScreens.removeAttribute('data-count');previewScreens.style.removeProperty('--screen-count');if(opener)opener.focus()});
 })();
 </script>
 
 
 <style>
 .go::after{content:none!important}
-.in{grid-template-columns:40px minmax(0,1fr);row-gap:14px}
-.in .go{grid-column:2;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;height:auto;min-height:56px;padding:0 18px;border:0;border-radius:0;background:var(--ink);color:var(--bg);font-size:13px}
-.in .go:hover,.c:hover .go{background:var(--blue);color:#fff}
-.go-arrow{font-size:19px;line-height:1}
-.me{position:relative;z-index:0}
-@media(max-width:860px){.in{grid-template-columns:30px minmax(0,1fr);row-gap:12px}.in .go{grid-column:2;min-height:54px}}
+.in{grid-template-columns:40px minmax(0,1fr) auto;row-gap:14px}
+.in .go{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:auto;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink)}
+.go-label{color:var(--soft);font:400 8px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s}
+.go-arrow{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:18px;line-height:1;transition:background .2s,color .2s}
+.c:hover .go-label{opacity:1;transform:none}
+.c:hover .go-arrow,.in .go:hover .go-arrow{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.in{grid-template-columns:35px minmax(0,1fr) auto;row-gap:12px}.go-label{display:none}.go-arrow{width:44px;height:44px}}
 </style>
 
 
@@ -372,15 +386,23 @@ dialog.addEventListener('close',function(){previewImage.removeAttribute('src');i
 
 
 <style>
-/* Match the inspected reference case-study layout. */
-.project-preview-close{position:sticky;top:0;align-self:flex-end;z-index:3;flex:none;margin:-10px 0 12px auto}
-@media(max-width:620px){
-.project-preview{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
-.project-preview-media{height:min(68dvh,580px);min-height:280px}
-.project-preview-media img{max-height:calc(min(68dvh,580px) - 24px)}
-.project-preview-info{padding-top:16px}
-.project-preview-close{top:0;margin:-8px 0 12px auto;background:var(--bg)}
+/* Case-study gallery and CTA follow the Figma Make reference. */
+@media(min-width:861px){
+.project-preview{width:min(1150px,calc(100vw - 64px));height:min(730px,84vh);max-height:none}
+.project-preview[open]{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 }
+.project-preview-media{display:block;overflow:auto;padding:10px}
+.project-preview-screens{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--screen-count,1),minmax(0,1fr));gap:10px;width:100%;height:100%;min-height:650px}
+.project-preview-screens img{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;background:#fff;border:1px solid rgba(17,17,17,.12)}
+.project-preview-close{position:absolute;top:14px;right:14px}
+@media(max-width:860px){
+.project-preview{width:calc(100vw - 50px);height:auto;max-height:calc(100dvh - 20px);overflow:auto}
+.project-preview[open]{display:flex;flex-direction:column}
+.project-preview-media{height:auto;min-height:360px;overflow:hidden;padding:10px}
+.project-preview-screens{height:560px;min-height:560px}
+.project-preview-info{overflow:visible}
+}
+@media(max-width:620px){.project-preview{width:calc(100vw - 20px)}}
 </style>
 </body>
 </html>
