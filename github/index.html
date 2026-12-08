@@ -411,5 +411,16 @@ dialog.addEventListener('close',function(){previewScreens.replaceChildren();prev
 .in .go,.in .go:hover,.c:hover .go{background:transparent!important;color:var(--ink)!important;border:0;border-radius:0;box-shadow:none}
 .c:hover .go-arrow,.in .go:hover .go-arrow{background:var(--ink);color:var(--bg)}
 </style>
+
+<style>
+/* Keep every desktop project card and preview frame the same size. */
+@media(min-width:861px){
+.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 18px;align-items:stretch}
+.c,.c.big{grid-column:auto;display:flex;flex-direction:column;min-width:0}
+.me,.big .me{width:100%;aspect-ratio:1.6/1;height:auto;padding:14px}
+.me img,.big .me img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center!important}
+.in{flex:1;min-height:205px;align-content:start}
+}
+</style>
 </body>
 </html>
