@@ -198,7 +198,7 @@ b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
 c.forEach(function(e){var s=f==='all'||e.dataset.c===f;e.hidden=!s;if(s)k++});
 n.textContent=k+' projects shown'})});
 var l=document.querySelectorAll('header nav a'),ids=['work','about','experience','contact'];
-function syncActive(){var mark=window.scrollY+Math.max(90,window.innerHeight*.32),active=ids[0];ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=mark)active=id});l.forEach(function(a){if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function syncActive(){var mark=window.scrollY+Math.max(90,window.innerHeight*.5),active=ids[0];ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=mark)active=id});l.forEach(function(a){if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 syncActive();window.addEventListener('scroll',syncActive,{passive:true});window.addEventListener('resize',syncActive);
 })();
 </script>
@@ -226,7 +226,7 @@ syncActive();window.addEventListener('scroll',syncActive,{passive:true});window.
 </style>
 
 <style>
-@media(max-width:900px){header{position:relative;z-index:20}header nav{top:100%;left:0;right:0;padding:18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}header.menu-open nav a:first-child{background:var(--ink);color:var(--bg)}header.menu-open nav a{min-height:58px}}
+@media(max-width:900px){header{position:relative;z-index:20}header nav{top:100%;left:0;right:0;padding:18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}header.menu-open nav a{min-height:58px}}
 </style>
 
 
