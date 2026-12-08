@@ -198,7 +198,7 @@ b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
 c.forEach(function(e){var s=f==='all'||e.dataset.c===f;e.hidden=!s;if(s)k++});
 n.textContent=k+' projects shown'})});
 var l=document.querySelectorAll('header nav a'),ids=['work','about','experience','contact'];
-function syncActive(){var mark=window.scrollY+Math.max(90,window.innerHeight*.5),active=ids[0];ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=mark)active=id});l.forEach(function(a){if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function syncActive(){var mark=window.scrollY+Math.max(90,window.innerHeight*.6),active=ids[0];ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=mark)active=id});l.forEach(function(a){if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 syncActive();window.addEventListener('scroll',syncActive,{passive:true});window.addEventListener('resize',syncActive);
 })();
 </script>
