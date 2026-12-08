@@ -422,5 +422,13 @@ dialog.addEventListener('close',function(){previewScreens.replaceChildren();prev
 .in{flex:1;min-height:205px;align-content:start}
 }
 </style>
+
+<style>
+/* Give desktop project previews more image area while keeping the full image visible. */
+@media(min-width:861px){
+.me,.big .me{padding:6px}
+.me img,.big .me img{object-fit:contain!important;object-position:center!important}
+}
+</style>
 </body>
 </html>
