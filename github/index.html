@@ -355,5 +355,20 @@ dialog.addEventListener('close',function(){previewImage.removeAttribute('src');i
 @media(max-width:860px){.in{grid-template-columns:30px minmax(0,1fr);row-gap:12px}.in .go{grid-column:2;min-height:54px}}
 </style>
 
+
+<style>
+@media(min-width:861px){
+.project-preview{width:min(1150px,calc(100vw - 64px));height:min(730px,84vh);max-height:none}
+.project-preview[open]{grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr)}
+.project-preview-media{overflow-y:auto;align-items:flex-start;padding:0}
+.project-preview-media img{height:100%;max-height:none;object-fit:contain}
+.project-preview-info{padding:clamp(30px,4vw,62px) clamp(26px,3.2vw,56px)}
+}
+@media(max-width:860px){
+.project-preview{width:min(720px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px)}
+.project-preview-media{overflow:hidden}
+}
+</style>
+
 </body>
 </html>
