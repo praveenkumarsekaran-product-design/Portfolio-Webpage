@@ -430,5 +430,12 @@ dialog.addEventListener('close',function(){previewScreens.replaceChildren();prev
 .me img,.big .me img{object-fit:contain!important;object-position:center!important}
 }
 </style>
+
+<style>
+/* Make the Smart Plate preview fill its desktop card. */
+@media(min-width:861px){
+.g .c[data-c="product"]:nth-child(2) .me img{object-fit:cover!important;object-position:center!important}
+}
+</style>
 </body>
 </html>
