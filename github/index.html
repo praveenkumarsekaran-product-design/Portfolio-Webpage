@@ -370,5 +370,17 @@ dialog.addEventListener('close',function(){previewImage.removeAttribute('src');i
 }
 </style>
 
+
+<style>
+/* Match the inspected reference case-study layout. */
+.project-preview-close{position:sticky;top:0;align-self:flex-end;z-index:3;flex:none;margin:-10px 0 12px auto}
+@media(max-width:620px){
+.project-preview{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+.project-preview-media{height:min(68dvh,580px);min-height:280px}
+.project-preview-media img{max-height:calc(min(68dvh,580px) - 24px)}
+.project-preview-info{padding-top:16px}
+.project-preview-close{top:0;margin:-8px 0 12px auto;background:var(--bg)}
+}
+</style>
 </body>
 </html>
