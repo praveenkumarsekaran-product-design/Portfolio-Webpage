@@ -54,8 +54,8 @@ h1 em{letter-spacing:-.03em}
 .fb span:last-child{justify-self:end}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:56px 12px;margin:22px var(--pad) 0}
 .c{position:relative}.c.big{grid-column:1/-1}.c[hidden]{display:none}
-.me{background:var(--mat);padding:14px;aspect-ratio:1.5/1;overflow:hidden;border:1px solid #d9d9d1}
-.big .me{aspect-ratio:2.7/1}
+.me{background:var(--mat);padding:14px;aspect-ratio:1.75/1;overflow:hidden;border:1px solid #d9d9d1;border-radius:18px}
+.big .me{aspect-ratio:3.5/1}
 .me img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;box-shadow:0 2px 14px rgba(0,0,0,.14)}
 .big .me img{object-fit:cover;object-position:top left}
 .me.dg{padding:0;background:#2b2bd6;color:#fff;display:flex;align-items:center;justify-content:space-around;border:0}
@@ -197,10 +197,9 @@ b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f,k=
 b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
 c.forEach(function(e){var s=f==='all'||e.dataset.c===f;e.hidden=!s;if(s)k++});
 n.textContent=k+' projects shown'})});
-var l=document.querySelectorAll('header nav a');
-if(!('IntersectionObserver' in window))return;
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});var a=document.querySelector('header nav a[href="#'+e.target.id+'"]');if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
-['work','about','experience','contact'].forEach(function(i){o.observe(document.getElementById(i))});
+var l=document.querySelectorAll('header nav a'),ids=['work','about','experience','contact'];
+function syncActive(){var mark=window.scrollY+Math.max(90,window.innerHeight*.32),active=ids[0];ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=mark)active=id});l.forEach(function(a){if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+syncActive();window.addEventListener('scroll',syncActive,{passive:true});window.addEventListener('resize',syncActive);
 })();
 </script>
 
@@ -230,14 +229,16 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 @media(max-width:900px){header{position:relative;z-index:20}header nav{top:100%;left:0;right:0;padding:18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}header.menu-open nav a:first-child{background:var(--ink);color:var(--bg)}header.menu-open nav a{min-height:58px}}
 </style>
 
-<style>@media(max-width:900px){header.menu-open nav a[aria-current="true"]:not(:first-child){background:transparent;color:var(--ink)}}</style>
+
 
 <style>
 @media(max-width:900px){header{position:sticky;top:0;z-index:20;background:var(--bg)}main section[id]{scroll-margin-top:88px}}
 </style>
 
 <style>
-@media(max-width:620px){.me,.big .me{height:auto;aspect-ratio:1.5/1;padding:8px}.me img,.big .me img{object-fit:contain!important;object-position:center}}
+@media(max-width:620px){.me,.big .me{height:auto;aspect-ratio:1.65/1;padding:8px}.me img,.big .me img{object-fit:contain!important;object-position:center}}
 </style>
+
+<style>@media(max-width:900px){header.menu-open nav a[aria-current="true"]{background:var(--ink);color:var(--bg)}}</style>
 </body>
 </html>
